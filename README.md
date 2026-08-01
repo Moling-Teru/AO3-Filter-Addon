@@ -1,5 +1,5 @@
 # AO3 Quick Filter Add-On
-[ICON](./icons/icon.png)
+![ICON](./icons/icon.png)
 
 >[!CAUTION]
 >纯AI编写，可能存在BUG。仅兴趣项目，不会长期维护。
