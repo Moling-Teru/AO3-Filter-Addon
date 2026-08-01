@@ -1,0 +1,12 @@
+*.py
+*.txt
+*.psd
+*.zip
+!*.json
+!*.html
+!*.js
+!*.css
+!*.png
+!*.md
+
+/package

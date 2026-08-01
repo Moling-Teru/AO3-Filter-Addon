@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AO3 Work Search Filter</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+
+<body>
+  <div class="app-container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="logo-title">
+        <svg class="ao3-icon" viewBox="0 0 24 24" width="22" height="22">
+          <path fill="currentColor" d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
+        </svg>
+        <span>AO3 Work Search</span>
+      </div>
+      <div class="tag-input-group">
+        <label for="tag_id_input">Tag ID / URL:</label>
+        <input type="text" id="tag_id_input" placeholder="e.g. Lappland*s*Texas%20(Arknights)">
+      </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav class="tabs-nav">
+      <button class="tab-btn active" data-tab="tab-include">
+        <span>Include</span>
+        <span class="tab-badge" id="include-count">0</span>
+      </button>
+      <button class="tab-btn" data-tab="tab-exclude">
+        <span>Exclude</span>
+        <span class="tab-badge" id="exclude-count">0</span>
+      </button>
+      <button class="tab-btn" data-tab="tab-more">
+        <span>More Info</span>
+      </button>
+    </nav>
+
+    <!-- Status Banner / Error Display -->
+    <div id="status-banner" class="status-banner hidden"></div>
+
+    <!-- Main Content Panels -->
+    <main class="tabs-content">
+      <!-- 1. INCLUDE TAB (2.1, 3.1, 4.1, 5.1) -->
+      <section id="tab-include" class="tab-panel active">
+        <!-- 2.1 Rating -->
+        <div class="form-group">
+          <label class="section-label">2.1 Include Rating</label>
+          <select id="include_rating_ids" class="select-input">
+            <option value="">Any Rating (Default)</option>
+            <option value="9">Not Rated</option>
+            <option value="10">General Audiences</option>
+            <option value="11">Teen And Up Audiences</option>
+            <option value="12">Mature</option>
+            <option value="13">Explicit</option>
+          </select>
+        </div>
+
+        <!-- 3.1 Archive Warnings -->
+        <div class="form-group">
+          <label class="section-label">3.1 Include Archive Warnings</label>
+          <div class="checkbox-grid">
+            <label class="checkbox-label"><input type="checkbox" name="include_archive_warning_ids" value="14"> Creator
+              Chose Not To Use Warnings</label>
+            <label class="checkbox-label"><input type="checkbox" name="include_archive_warning_ids" value="16"> No
+              Archive Warnings Apply</label>
+            <label class="checkbox-label"><input type="checkbox" name="include_archive_warning_ids" value="17"> Graphic
+              Depictions Of Violence</label>
+            <label class="checkbox-label"><input type="checkbox" name="include_archive_warning_ids" value="18"> Major
+              Character Death</label>
+            <label class="checkbox-label"><input type="checkbox" name="include_archive_warning_ids" value="19">
+              Rape/Non-Con</label>
+            <label class="checkbox-label"><input type="checkbox" name="include_archive_warning_ids" value="20"> Underage
+              Sex</label>
+          </div>
+        </div>
+
+        <!-- 4.1 Category IDs -->
+        <div class="form-group">
+          <label class="section-label">4.1 Include Categories</label>
+          <div class="checkbox-grid">
+            <label class="checkbox-label"><input type="checkbox" name="include_category_ids" value="21"> Gen</label>
+            <label class="checkbox-label"><input type="checkbox" name="include_category_ids" value="22"> F/M</label>
+            <label class="checkbox-label"><input type="checkbox" name="include_category_ids" value="23"> M/M</label>
+            <label class="checkbox-label"><input type="checkbox" name="include_category_ids" value="116"> F/F</label>
+            <label class="checkbox-label"><input type="checkbox" name="include_category_ids" value="2246"> Multi</label>
+            <label class="checkbox-label"><input type="checkbox" name="include_category_ids" value="24"> Other</label>
+          </div>
+        </div>
+
+        <!-- 5.1 Other Tag Names Autocomplete -->
+        <div class="form-group">
+          <label class="section-label" for="include_tags_search">5.1 Other Tags to Include</label>
+          <div class="autocomplete-container">
+            <div class="input-with-button">
+              <input type="text" id="include_tags_search" placeholder="Type tag & press Enter..." autocomplete="off">
+              <button type="button" id="include_tags_btn" class="btn-sm">Search</button>
+            </div>
+            <div id="include_tags_results" class="autocomplete-results hidden"></div>
+          </div>
+          <div id="include_tags_chips" class="tag-chips-container"></div>
+        </div>
+      </section>
+
+      <!-- 2. EXCLUDE TAB (2.2, 3.2, 4.2, 5.2) -->
+      <section id="tab-exclude" class="tab-panel">
+        <!-- 2.2 Rating -->
+        <div class="form-group">
+          <label class="section-label">2.2 Exclude Rating</label>
+          <div class="checkbox-grid">
+            <label class="checkbox-label"><input type="checkbox" name="exclude_rating_ids" value="9"> Not Rated</label>
+            <label class="checkbox-label"><input type="checkbox" name="exclude_rating_ids" value="10"> General
+              Audiences</label>
+            <label class="checkbox-label"><input type="checkbox" name="exclude_rating_ids" value="11"> Teen And Up
+              Audiences</label>
+            <label class="checkbox-label"><input type="checkbox" name="exclude_rating_ids" value="12"> Mature</label>
+            <label class="checkbox-label"><input type="checkbox" name="exclude_rating_ids" value="13"> Explicit</label>
+          </div>
+        </div>
+
+        <!-- 3.2 Archive Warnings -->
+        <div class="form-group">
+          <label class="section-label">3.2 Exclude Archive Warnings</label>
+          <div class="checkbox-grid">
+            <label class="checkbox-label"><input type="checkbox" name="exclude_archive_warning_ids" value="14"> Creator
+              Chose Not To Use Warnings</label>
+            <label class="checkbox-label"><input type="checkbox" name="exclude_archive_warning_ids" value="16"> No
+              Archive Warnings Apply</label>
+            <label class="checkbox-label"><input type="checkbox" name="exclude_archive_warning_ids" value="17"> Graphic
+              Depictions Of Violence</label>
+            <label class="checkbox-label"><input type="checkbox" name="exclude_archive_warning_ids" value="18"> Major
+              Character Death</label>
+            <label class="checkbox-label"><input type="checkbox" name="exclude_archive_warning_ids" value="19">
+              Rape/Non-Con</label>
+            <label class="checkbox-label"><input type="checkbox" name="exclude_archive_warning_ids" value="20"> Underage
+              Sex</label>
+          </div>
+        </div>
+
+        <!-- 4.2 Category IDs -->
+        <div class="form-group">
+          <label class="section-label">4.2 Exclude Categories</label>
+          <div class="checkbox-grid">
+            <label class="checkbox-label"><input type="checkbox" name="exclude_category_ids" value="21"> Gen</label>
+            <label class="checkbox-label"><input type="checkbox" name="exclude_category_ids" value="22"> F/M</label>
+            <label class="checkbox-label"><input type="checkbox" name="exclude_category_ids" value="23"> M/M</label>
+            <label class="checkbox-label"><input type="checkbox" name="exclude_category_ids" value="116"> F/F</label>
+            <label class="checkbox-label"><input type="checkbox" name="exclude_category_ids" value="2246"> Multi</label>
+            <label class="checkbox-label"><input type="checkbox" name="exclude_category_ids" value="24"> Other</label>
+          </div>
+        </div>
+
+        <!-- 5.2 Excluded Tag Names Autocomplete -->
+        <div class="form-group">
+          <label class="section-label" for="exclude_tags_search">5.2 Tags to Exclude</label>
+          <div class="autocomplete-container">
+            <div class="input-with-button">
+              <input type="text" id="exclude_tags_search" placeholder="Type tag & press Enter..." autocomplete="off">
+              <button type="button" id="exclude_tags_btn" class="btn-sm">Search</button>
+            </div>
+            <div id="exclude_tags_results" class="autocomplete-results hidden"></div>
+          </div>
+          <div id="exclude_tags_chips" class="tag-chips-container"></div>
+        </div>
+      </section>
+
+      <!-- 3. MORE INFO TAB (1, 6, 7, 8, 9, 10, 11) -->
+      <section id="tab-more" class="tab-panel">
+        <!-- 1. Sort Column -->
+        <div class="form-group">
+          <label class="section-label" for="sort_column">1. Sort By</label>
+          <select id="sort_column" class="select-input">
+            <option value="revised_at" selected>Date Update (Default)</option>
+            <option value="created_at">Date Posted</option>
+            <option value="authors_to_sort_on">Creator</option>
+            <option value="title_to_sort_on">Title</option>
+            <option value="word_count">Word Count</option>
+            <option value="hits">Hits</option>
+            <option value="kudos_count">Kudos</option>
+            <option value="comments_count">Comments</option>
+            <option value="bookmarks_count">Bookmarks</option>
+          </select>
+        </div>
+
+        <div class="grid-2col">
+          <!-- 6. Crossover -->
+          <div class="form-group">
+            <label class="section-label" for="crossover">6. Crossover</label>
+            <select id="crossover" class="select-input">
+              <option value="">Include Crossovers (Default)</option>
+              <option value="T">Show Only Crossovers</option>
+              <option value="F">Exclude Crossovers</option>
+            </select>
+          </div>
+
+          <!-- 7. Complete -->
+          <div class="form-group">
+            <label class="section-label" for="complete">7. Completion</label>
+            <select id="complete" class="select-input">
+              <option value="">All Works (Default)</option>
+              <option value="T">Complete Works Only</option>
+              <option value="F">Works in Progress Only</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- 8. Word Count -->
+        <div class="form-group">
+          <label class="section-label">8. Word Count Range</label>
+          <div class="grid-2col">
+            <input type="number" id="words_from" placeholder="From (8.1)" min="0">
+            <input type="number" id="words_to" placeholder="To (8.2)" min="0">
+          </div>
+        </div>
+
+        <!-- 9. Date Range -->
+        <div class="form-group">
+          <label class="section-label">9. Date Updated/Posted (YYYY-MM-DD)</label>
+          <div class="grid-2col">
+            <input type="date" id="date_from" placeholder="From (9.1)">
+            <input type="date" id="date_to" placeholder="To (9.2)">
+          </div>
+        </div>
+
+        <!-- 10. Advanced Query -->
+        <div class="form-group">
+          <div class="label-with-link">
+            <label class="section-label" for="query">10. Search Within Results (Advanced)</label>
+            <a href="https://archiveofourown.org/help/work-search-text-help.html" target="_blank" rel="noopener"
+              class="help-link">Search Help ?</a>
+          </div>
+          <input type="text" id="query" placeholder="e.g. happy ending, rating: explicit">
+        </div>
+
+        <!-- 11. Language ID -->
+        <div class="form-group">
+          <label class="section-label" for="language_id">11. Language</label>
+          <select id="language_id" class="select-input">
+            <option value="">Any Language (Default)</option>
+            <option value="zh">简体中文</option>
+            <option value="en">English</option>
+            <option value="de">Deutsch</option>
+            <option value="fr">Français</option>
+            <option value="it">Italiano</option>
+            <option value="ja">日本語</option>
+            <option value="ru">Русский</option>
+            <option value="tr">Türkçe</option>
+            <option value="yue">中文-粤语</option>
+          </select>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer Action Buttons -->
+    <footer class="app-footer">
+      <button type="button" id="btn-search" class="btn btn-primary">
+        <span>Sort and Filter</span>
+      </button>
+      <div class="secondary-actions">
+        <button type="button" id="btn-save" class="btn btn-secondary">Save Preset</button>
+        <button type="button" id="btn-reset" class="btn btn-outline">Reset</button>
+      </div>
+    </footer>
+  </div>
+
+  <script src="queryBuilder.js"></script>
+  <script src="popup.js"></script>
+</body>
+
+</html>
