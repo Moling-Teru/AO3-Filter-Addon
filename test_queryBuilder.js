@@ -1,5 +1,5 @@
 const assert = require('assert');
-const { extractTagId, buildAO3QueryString, DEFAULT_FILTERS } = require('./queryBuilder.js');
+const { extractTagId, unescapeTagId, escapeTagId, buildAO3QueryString, DEFAULT_FILTERS } = require('./queryBuilder.js');
 
 console.log('Running queryBuilder tests...');
 
@@ -13,11 +13,42 @@ assert.strictEqual(
   'Lappland*s*Texas%20(Arknights)'
 );
 
+// 1.5. Escape and Unescape tests (rules from development/escape.txt)
+//   *a* -> &
+//   *d* -> .
+//   *s* -> /
+//   *q* -> ?
+assert.strictEqual(
+  unescapeTagId('Harry%20Potter%20-%20J*d*%20K*d*%20Rowling'),
+  'Harry Potter - J. K. Rowling'
+);
+assert.strictEqual(
+  unescapeTagId('Lappland*s*Texas%20(Arknights)'),
+  'Lappland/Texas (Arknights)'
+);
+assert.strictEqual(
+  unescapeTagId('A*a*B*q*C'),
+  'A&B?C'
+);
+
+assert.strictEqual(
+  escapeTagId('Harry Potter - J. K. Rowling'),
+  'Harry%20Potter%20-%20J*d*%20K*d*%20Rowling'
+);
+assert.strictEqual(
+  escapeTagId('Lappland/Texas (Arknights)'),
+  'Lappland*s*Texas%20(Arknights)'
+);
+assert.strictEqual(
+  escapeTagId('A&B?C'),
+  'A*a*B*q*C'
+);
+
 // 2. Default filters query generation
-const defaultUrl = buildAO3QueryString('Lappland*s*Texas%20(Arknights)', {});
+const defaultUrl = buildAO3QueryString('Harry Potter - J. K. Rowling', {});
 assert.strictEqual(
   defaultUrl,
-  'https://archiveofourown.org/works?commit=Sort%20and%20Filter&work_search[sort_column]=revised_at&work_search[other_tag_names]=&work_search[excluded_tag_names]=&work_search[crossover]=&work_search[complete]=&work_search[words_from]=&work_search[words_to]=&work_search[date_from]=&work_search[date_to]=&work_search[query]=&work_search[language_id]=&tag_id=Lappland*s*Texas%20(Arknights)'
+  '/works?commit=Sort%20and%20Filter&work_search[sort_column]=revised_at&work_search[other_tag_names]=&work_search[excluded_tag_names]=&work_search[crossover]=&work_search[complete]=&work_search[words_from]=&work_search[words_to]=&work_search[date_from]=&work_search[date_to]=&work_search[query]=&work_search[language_id]=&tag_id=Harry%20Potter%20-%20J*d*%20K*d*%20Rowling'
 );
 
 // 3. Multiple archive warnings check (repeated keys requirement)

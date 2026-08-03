@@ -40,14 +40,64 @@ function extractTagId(urlOrTagId) {
 }
 
 /**
+ * Unescapes AO3 encoded tag_id into human readable format for UI display.
+ * Rules (from development/escape.txt):
+ *   *a* -> &
+ *   *d* -> .
+ *   *s* -> /
+ *   *q* -> ?
+ */
+function unescapeTagId(tagId) {
+  if (!tagId) return '';
+  let str = tagId.trim();
+  str = extractTagId(str);
+  try {
+    str = decodeURIComponent(str);
+  } catch (e) {}
+  return str
+    .replace(/\*a\*/g, '&')
+    .replace(/\*d\*/g, '.')
+    .replace(/\*s\*/g, '/')
+    .replace(/\*q\*/g, '?');
+}
+
+/**
+ * Escapes human readable tag text back into AO3 encoded tag_id for requests.
+ * Rules (from development/escape.txt):
+ *   & -> *a*
+ *   . -> *d*
+ *   / -> *s*
+ *   ? -> *q*
+ */
+function escapeTagId(text) {
+  if (!text) return '';
+  let str = text.trim();
+  str = extractTagId(str);
+
+  // Replace unescaped special characters with AO3 escape codes
+  str = str
+    .replace(/&/g, '*a*')
+    .replace(/\./g, '*d*')
+    .replace(/\//g, '*s*')
+    .replace(/\?/g, '*q*');
+
+  // If str is not already percent-encoded, encode spaces and special characters for URL parameter
+  if (!/%[0-9A-Fa-f]{2}/.test(str)) {
+    str = encodeURIComponent(str);
+  }
+
+  return str;
+}
+
+/**
  * Builds the URL query string according to preset.txt rules
- * @param {string} tagId - tag ID extracted from original URL
+ * @param {string} tagId - tag ID extracted from original URL or user readable input
  * @param {Object} filters - filter settings
- * @returns {string} Full destination URL: https://archiveofourown.org/works?...
+ * @returns {string} Full destination URL: /works?...
  */
 function buildAO3QueryString(tagId, filters = {}) {
   const f = { ...DEFAULT_FILTERS, ...filters };
-  const cleanTagId = extractTagId(tagId);
+  const cleanTagId = escapeTagId(tagId);
 
   const params = [];
 
@@ -151,6 +201,8 @@ if (typeof module !== 'undefined' && module.exports) {
   module.exports = {
     DEFAULT_FILTERS,
     extractTagId,
+    unescapeTagId,
+    escapeTagId,
     buildAO3QueryString
   };
 }

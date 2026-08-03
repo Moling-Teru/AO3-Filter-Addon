@@ -73,8 +73,8 @@
     const input = $id('tag_id_input');
     if (!input) return;
     input.value = rawTag
-      ? decodeURIComponent(rawTag)
-      : 'Lappland*s*Texas%20(Arknights)';
+      ? unescapeTagId(rawTag)
+      : 'Harry Potter - J. K. Rowling';
   }
 
   // ── Storage helpers ───────────────────────────────────────────────────────
@@ -632,8 +632,8 @@
     const origin = window.location.origin;
     const url = `${origin}/autocomplete/tag?term=${encodeURIComponent(term)}`;
     try {
-      // HTTP headers must be ISO-8859-1 safe — percent-encode the tag ID.
-      const safeTagId = encodeURIComponent(tagId);
+      // HTTP headers must be ISO-8859-1 safe — percent-encode the escaped tag ID.
+      const safeTagId = escapeTagId(tagId);
       // Read the CSRF token AO3 embeds in every page:
       //   <meta name="csrf-token" content="…">
       const csrfMeta = document.querySelector('meta[name="csrf-token"]');

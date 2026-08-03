@@ -611,7 +611,7 @@
         <div class="tag-input-group">
           <label for="tag_id_input">Tag&nbsp;ID:</label>
           <div class="input-row">
-            <input type="text" id="tag_id_input" placeholder="e.g. Lappland*s*Texas%20(Arknights)">
+            <input type="text" id="tag_id_input" placeholder="e.g. Harry Potter - J. K. Rowling">
             <button type="button" id="btn-refresh-tag" class="btn-refresh" title="Re-detect tag from current URL">&#x21BA;</button>
           </div>
         </div>
