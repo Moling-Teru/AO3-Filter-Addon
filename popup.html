@@ -53,6 +53,25 @@
             <span>Bottom Right</span>
           </button>
         </div>
+      <!-- Preset Management -->
+      <div class="form-group">
+        <label class="section-label">Preset Management</label>
+        <p class="settings-desc">Export your saved filter presets to a backup JSON file or import presets from a file.</p>
+        <div class="grid-2col">
+          <button type="button" class="btn btn-secondary" id="export-presets-btn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="margin-right: 6px;">
+              <path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/>
+            </svg>
+            Export Presets
+          </button>
+          <button type="button" class="btn btn-secondary" id="import-presets-btn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="margin-right: 6px;">
+              <path d="M9 16h6v-6h4l-7-7-7 7h4zm-4 2h14v2H5z"/>
+            </svg>
+            Import Presets
+          </button>
+          <input type="file" id="import-presets-file" accept=".json" style="display: none;">
+        </div>
       </div>
 
       <!-- About / Links -->
@@ -65,7 +84,7 @@
           </div>
           <div class="about-row">
             <span class="about-label">Version</span>
-            <span class="about-value">1.1.0</span>
+            <span class="about-value">1.2.0</span>
           </div>
         </div>
         <div class="link-list">

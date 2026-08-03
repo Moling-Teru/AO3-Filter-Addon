@@ -421,6 +421,16 @@ input:focus {
   background-color: var(--bg-tertiary);
 }
 
+.form-group .btn-secondary {
+  background-color: var(--bg-tertiary);
+}
+
+.form-group .btn-secondary:hover {
+  background-color: var(--accent-color);
+  border-color: var(--accent-color);
+  color: #ffffff;
+}
+
 .btn-outline {
   background-color: transparent;
   border: 1px solid var(--border-color);
