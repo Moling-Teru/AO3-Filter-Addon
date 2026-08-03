@@ -72,7 +72,7 @@
       gap: 8px;
       font-family: var(--font);
       user-select: none;
-      transition: background-color 0.2s, transform 0.15s;
+      transition: background-color 0.2s, transform 0.15s, top 0.3s, bottom 0.3s, left 0.3s, right 0.3s;
       z-index: 2147483647;
     }
     #ao3-trigger-btn:hover { background: var(--accent-hover); transform: translateY(-1px); }
@@ -97,8 +97,56 @@
       display: none;
       flex-direction: column;
       z-index: 2147483646;
+      transition: top 0.3s, bottom 0.3s, left 0.3s, right 0.3s;
     }
     #ao3-panel.open { display: flex; }
+
+    /* ── Position Picker (Settings tab) ── */
+    .position-picker {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      gap: 6px;
+      background: var(--bg-primary);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius-md);
+      padding: 8px;
+    }
+    .pos-btn {
+      background: var(--bg-tertiary);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 6px 4px;
+      transition: all 0.15s;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      font-family: var(--font);
+      line-height: 1.2;
+    }
+    .pos-btn .pos-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--text-muted);
+      transition: background 0.15s;
+    }
+    .pos-btn:hover { border-color: var(--accent); color: var(--text-primary); }
+    .pos-btn:hover .pos-dot { background: var(--accent); }
+    .pos-btn.active { border-color: var(--accent); background: var(--accent-light); color: #fff; }
+    .pos-btn.active .pos-dot { background: var(--accent); }
+    .tab-btn[data-tab="tab-settings"] { flex: 0 0 32px; padding: 0; }
+    .settings-section-desc {
+      font-size: 11px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
 
     .app-container {
       position: relative;
@@ -577,6 +625,7 @@
           <span>Exclude</span><span class="tab-badge" id="exclude-count">0</span>
         </button>
         <button class="tab-btn" data-tab="tab-more"><span>More</span></button>
+        <button class="tab-btn" data-tab="tab-settings"><span>⚙</span></button>
       </nav>
 
       <div id="status-banner" class="status-banner hidden"></div>
@@ -728,7 +777,7 @@
           <div class="form-group">
             <div class="label-with-link">
               <label class="section-label">10. Search Within Results (Advanced)</label>
-              <a href="https://archiveofourown.org/help/work-search-text-help.html" target="_blank" rel="noopener" class="help-link">Search Help ?</a>
+              <a href="/help/work-search-text-help.html" target="_blank" rel="noopener" class="help-link">Search Help ?</a>
             </div>
             <input type="text" id="query" placeholder="&quot;Character A&quot; OR &quot;Character B&quot; -&quot;Character Death&quot;">
           </div>
@@ -746,6 +795,32 @@
               <option value="tr">Türkçe</option>
               <option value="yue">中文-粤语</option>
             </select>
+          </div>
+        </section>
+
+        <!-- SETTINGS -->
+        <section id="tab-settings" class="tab-panel">
+          <div class="form-group">
+            <label class="section-label">Button Position</label>
+            <p class="settings-section-desc">Choose which corner of the screen the quick filter button appears in.</p>
+            <div class="position-picker" id="position-picker">
+              <button type="button" class="pos-btn" data-pos="top-left">
+                <div class="pos-dot"></div>
+                <span>Top Left</span>
+              </button>
+              <button type="button" class="pos-btn" data-pos="top-right">
+                <div class="pos-dot"></div>
+                <span>Top Right</span>
+              </button>
+              <button type="button" class="pos-btn" data-pos="bottom-left">
+                <div class="pos-dot"></div>
+                <span>Bottom Left</span>
+              </button>
+              <button type="button" class="pos-btn active" data-pos="bottom-right">
+                <div class="pos-dot"></div>
+                <span>Bottom Right</span>
+              </button>
+            </div>
           </div>
         </section>
       </main>
@@ -825,6 +900,61 @@
   // ── Toggle panel ───────────────────────────────────────────────────────────
   triggerBtn.addEventListener('click', () => panel.classList.toggle('open'));
   shadow.getElementById('ao3-close-btn').addEventListener('click', () => panel.classList.remove('open'));
+
+  // ── Button position management ────────────────────────────────────────────
+  const POSITIONS = {
+    'top-left': {
+      btn: { top: '24px', left: '24px', bottom: 'auto', right: 'auto' },
+      panel: { top: '74px', left: '24px', bottom: 'auto', right: 'auto' }
+    },
+    'top-right': {
+      btn: { top: '24px', right: '24px', bottom: 'auto', left: 'auto' },
+      panel: { top: '74px', right: '24px', bottom: 'auto', left: 'auto' }
+    },
+    'bottom-left': {
+      btn: { bottom: '24px', left: '24px', top: 'auto', right: 'auto' },
+      panel: { bottom: '74px', left: '24px', top: 'auto', right: 'auto' }
+    },
+    'bottom-right': {
+      btn: { bottom: '24px', right: '24px', top: 'auto', left: 'auto' },
+      panel: { bottom: '74px', right: '24px', top: 'auto', left: 'auto' }
+    }
+  };
+
+  function applyPosition(pos) {
+    const cfg = POSITIONS[pos] || POSITIONS['bottom-right'];
+    Object.assign(triggerBtn.style, cfg.btn);
+    Object.assign(panel.style, cfg.panel);
+    // Update active state of picker buttons
+    shadow.querySelectorAll('.pos-btn').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.pos === pos);
+    });
+  }
+
+  function loadAndApplyPosition() {
+    if (typeof chrome !== 'undefined' && chrome.storage && chrome.storage.local) {
+      chrome.storage.local.get(['ao3_btn_position'], (result) => {
+        applyPosition(result.ao3_btn_position || 'bottom-right');
+      });
+    } else {
+      applyPosition(localStorage.getItem('ao3_btn_position') || 'bottom-right');
+    }
+  }
+
+  // Bind position picker buttons
+  shadow.querySelectorAll('.pos-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const pos = btn.dataset.pos;
+      applyPosition(pos);
+      if (typeof chrome !== 'undefined' && chrome.storage && chrome.storage.local) {
+        chrome.storage.local.set({ ao3_btn_position: pos });
+      } else {
+        localStorage.setItem('ao3_btn_position', pos);
+      }
+    });
+  });
+
+  loadAndApplyPosition();
 
   // ── Expose to popup.js ─────────────────────────────────────────────────────
   window.__ao3ShadowRoot = shadow;

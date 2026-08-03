@@ -143,7 +143,7 @@ function buildAO3QueryString(tagId, filters = {}) {
   // 13. tag_id
   params.push(`tag_id=${cleanTagId}`);
 
-  return `https://archiveofourown.org/works?${params.join('&')}`;
+  return `/works?${params.join('&')}`;
 }
 
 // Support CommonJS & Browser environment

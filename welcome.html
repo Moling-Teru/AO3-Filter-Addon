@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>使用前的提醒事项</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+      background: linear-gradient(135deg, #f5f0eb 0%, #e8ddd4 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+      color: #333;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+      max-width: 720px;
+      width: 100%;
+      padding: 40px 44px;
+    }
+
+    h1 {
+      font-size: 26px;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      color: #888;
+      font-size: 14px;
+      margin-bottom: 28px;
+    }
+
+    h2 {
+      font-size: 18px;
+      margin: 24px 0 12px;
+      padding-left: 12px;
+      border-left: 4px solid #b84d4d;
+      color: #b84d4d;
+    }
+
+    .notes {
+      background: #faf7f4;
+      border: 1px solid #efe7de;
+      border-radius: 10px;
+      padding: 20px 24px;
+      line-height: 1.9;
+      font-size: 15px;
+    }
+
+    .notes ul {
+      padding-left: 22px;
+    }
+
+    .notes li {
+      margin: 6px 0;
+    }
+
+    .footer {
+      margin-top: 28px;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .btn-ok {
+      background: #b84d4d;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 28px;
+      font-size: 15px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn-ok:hover {
+      background: #9e3f3f;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="card">
+    <h1>欢迎使用 AO3 Work Search Custom Filter</h1>
+    <p class="subtitle">插件已安装成功，请在使用前阅读以下注意事项。</p>
+
+    <h2>注意事项</h2>
+    <div class="notes">
+      <ul>
+        <li>在使用本插件之前，您需要有<span style="color: #EE0000;">能够访问AO3</span>的网络环境，本插件<span
+            style="color: #EE0000;">不能够，以后也不可能提供任何方式的帮助</span>解决国内网络环境访问问题。</li>
+        <li>
+          本插件也支持部分镜像网站，但是<span style="color: #EE0000;">并不能保证这些站点的可用性</span>，以及请注意你在镜像站中的个人隐私安全，不要输入账号密码等敏感信息。
+          <br>目前支持的镜像站包括：
+          <ul style="margin-top: 6px; padding-left: 20px; font-size: 14px; color: #444;">
+            <li><code>ao3-mirror.cc</code></li>
+            <li><code>ao3-cn.com</code></li>
+            <li><code>aoya.moe</code></li>
+            <li><code>jdkg.org</code></li>
+            <li><code>go3-cn.online</code></li>
+            <li><code>go3-cn.blog</code></li>
+            <li><code>go3-cn.xyz</code></li>
+            <li><code>notfun.one</code></li>
+            <li><code>nlzq.one</code> <span style="color: #d32f2f; font-size: 13px;">（注意：该站点因缺少 CSRF Token，暂不支持
+                Additional Tag 搜索与筛选）</span></li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+
+    <div class="footer">
+      <button class="btn-ok" id="btn-start">我知道了，开始使用</button>
+    </div>
+  </div>
+  <script src="welcome.js"></script>
+</body>
+
+</html>

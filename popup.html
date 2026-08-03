@@ -4,12 +4,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AO3 Work Search Filter</title>
+  <title>AO3 Filter — Settings</title>
   <link rel="stylesheet" href="popup.css">
 </head>
 
 <body>
-  <div class="app-container">
+  <div class="app-container settings-page">
     <!-- Header -->
     <header class="app-header">
       <div class="logo-title">
@@ -21,320 +21,83 @@
               stroke="#000" fill="#630000" />
           </g>
         </svg>
-        <span>AO3 Work Search</span>
-      </div>
-      <div class="tag-input-group">
-        <label for="tag_id_input">Tag ID / URL:</label>
-        <input type="text" id="tag_id_input" placeholder="e.g. Lappland*s*Texas%20(Arknights)">
+        <span>AO3 Filter Settings</span>
       </div>
     </header>
 
-    <!-- Navigation Tabs -->
-    <nav class="tabs-nav">
-      <button class="tab-btn active" data-tab="tab-include">
-        <span>Include</span>
-        <span class="tab-badge" id="include-count">0</span>
-      </button>
-      <button class="tab-btn" data-tab="tab-exclude">
-        <span>Exclude</span>
-        <span class="tab-badge" id="exclude-count">0</span>
-      </button>
-      <button class="tab-btn" data-tab="tab-more">
-        <span>More Info</span>
-      </button>
-    </nav>
-
-    <!-- Status Banner / Error Display -->
+    <!-- Status Banner -->
     <div id="status-banner" class="status-banner hidden"></div>
 
-    <!-- Main Content Panels -->
-    <main class="tabs-content">
-      <!-- 1. INCLUDE TAB (2.1, 3.1, 4.1, 5.1) -->
-      <section id="tab-include" class="tab-panel active">
-        <!-- 2.1 Rating -->
-        <div class="form-group">
-          <label class="section-label">2.1 Include Rating</label>
-          <select id="include_rating_ids" class="select-input">
-            <option value="">Any Rating (Default)</option>
-            <option value="9">Not Rated</option>
-            <option value="10">General Audiences</option>
-            <option value="11">Teen And Up Audiences</option>
-            <option value="12">Mature</option>
-            <option value="13">Explicit</option>
-          </select>
-        </div>
+    <!-- Settings Sections -->
+    <div class="settings-scroll">
 
-        <!-- 3.1 Archive Warnings -->
-        <div class="form-group">
-          <label class="section-label">3.1 Include Archive Warnings</label>
-          <div class="checkbox-grid">
-            <label class="checkbox-label"><input type="checkbox" name="include_archive_warning_ids" value="14"> Creator
-              Chose Not To Use Warnings</label>
-            <label class="checkbox-label"><input type="checkbox" name="include_archive_warning_ids" value="16"> No
-              Archive Warnings Apply</label>
-            <label class="checkbox-label"><input type="checkbox" name="include_archive_warning_ids" value="17"> Graphic
-              Depictions Of Violence</label>
-            <label class="checkbox-label"><input type="checkbox" name="include_archive_warning_ids" value="18"> Major
-              Character Death</label>
-            <label class="checkbox-label"><input type="checkbox" name="include_archive_warning_ids" value="19">
-              Rape/Non-Con</label>
-            <label class="checkbox-label"><input type="checkbox" name="include_archive_warning_ids" value="20"> Underage
-              Sex</label>
-          </div>
-        </div>
-
-        <!-- 4.1 Category IDs -->
-        <div class="form-group">
-          <label class="section-label">4.1 Include Categories</label>
-          <div class="checkbox-grid">
-            <label class="checkbox-label"><input type="checkbox" name="include_category_ids" value="21"> Gen</label>
-            <label class="checkbox-label"><input type="checkbox" name="include_category_ids" value="22"> F/M</label>
-            <label class="checkbox-label"><input type="checkbox" name="include_category_ids" value="23"> M/M</label>
-            <label class="checkbox-label"><input type="checkbox" name="include_category_ids" value="116"> F/F</label>
-            <label class="checkbox-label"><input type="checkbox" name="include_category_ids" value="2246"> Multi</label>
-            <label class="checkbox-label"><input type="checkbox" name="include_category_ids" value="24"> Other</label>
-          </div>
-        </div>
-
-        <!-- 5.1 Other Tag Names Autocomplete -->
-        <div class="form-group">
-          <label class="section-label" for="include_tags_search">5.1 Other Tags to Include</label>
-          <div class="autocomplete-container">
-            <div class="input-with-button">
-              <input type="text" id="include_tags_search" placeholder="Type tag & press Enter..." autocomplete="off">
-              <button type="button" id="include_tags_btn" class="btn-sm">Search</button>
-            </div>
-            <div id="include_tags_results" class="autocomplete-results hidden"></div>
-          </div>
-          <div id="include_tags_chips" class="tag-chips-container"></div>
-        </div>
-      </section>
-
-      <!-- 2. EXCLUDE TAB (2.2, 3.2, 4.2, 5.2) -->
-      <section id="tab-exclude" class="tab-panel">
-        <!-- 2.2 Rating -->
-        <div class="form-group">
-          <label class="section-label">2.2 Exclude Rating</label>
-          <div class="checkbox-grid">
-            <label class="checkbox-label"><input type="checkbox" name="exclude_rating_ids" value="9"> Not Rated</label>
-            <label class="checkbox-label"><input type="checkbox" name="exclude_rating_ids" value="10"> General
-              Audiences</label>
-            <label class="checkbox-label"><input type="checkbox" name="exclude_rating_ids" value="11"> Teen And Up
-              Audiences</label>
-            <label class="checkbox-label"><input type="checkbox" name="exclude_rating_ids" value="12"> Mature</label>
-            <label class="checkbox-label"><input type="checkbox" name="exclude_rating_ids" value="13"> Explicit</label>
-          </div>
-        </div>
-
-        <!-- 3.2 Archive Warnings -->
-        <div class="form-group">
-          <label class="section-label">3.2 Exclude Archive Warnings</label>
-          <div class="checkbox-grid">
-            <label class="checkbox-label"><input type="checkbox" name="exclude_archive_warning_ids" value="14"> Creator
-              Chose Not To Use Warnings</label>
-            <label class="checkbox-label"><input type="checkbox" name="exclude_archive_warning_ids" value="16"> No
-              Archive Warnings Apply</label>
-            <label class="checkbox-label"><input type="checkbox" name="exclude_archive_warning_ids" value="17"> Graphic
-              Depictions Of Violence</label>
-            <label class="checkbox-label"><input type="checkbox" name="exclude_archive_warning_ids" value="18"> Major
-              Character Death</label>
-            <label class="checkbox-label"><input type="checkbox" name="exclude_archive_warning_ids" value="19">
-              Rape/Non-Con</label>
-            <label class="checkbox-label"><input type="checkbox" name="exclude_archive_warning_ids" value="20"> Underage
-              Sex</label>
-          </div>
-        </div>
-
-        <!-- 4.2 Category IDs -->
-        <div class="form-group">
-          <label class="section-label">4.2 Exclude Categories</label>
-          <div class="checkbox-grid">
-            <label class="checkbox-label"><input type="checkbox" name="exclude_category_ids" value="21"> Gen</label>
-            <label class="checkbox-label"><input type="checkbox" name="exclude_category_ids" value="22"> F/M</label>
-            <label class="checkbox-label"><input type="checkbox" name="exclude_category_ids" value="23"> M/M</label>
-            <label class="checkbox-label"><input type="checkbox" name="exclude_category_ids" value="116"> F/F</label>
-            <label class="checkbox-label"><input type="checkbox" name="exclude_category_ids" value="2246"> Multi</label>
-            <label class="checkbox-label"><input type="checkbox" name="exclude_category_ids" value="24"> Other</label>
-          </div>
-        </div>
-
-        <!-- 5.2 Excluded Tag Names Autocomplete -->
-        <div class="form-group">
-          <label class="section-label" for="exclude_tags_search">5.2 Tags to Exclude</label>
-          <div class="autocomplete-container">
-            <div class="input-with-button">
-              <input type="text" id="exclude_tags_search" placeholder="Type tag & press Enter..." autocomplete="off">
-              <button type="button" id="exclude_tags_btn" class="btn-sm">Search</button>
-            </div>
-            <div id="exclude_tags_results" class="autocomplete-results hidden"></div>
-          </div>
-          <div id="exclude_tags_chips" class="tag-chips-container"></div>
-        </div>
-      </section>
-
-      <!-- 3. MORE INFO TAB (1, 6, 7, 8, 9, 10, 11) -->
-      <section id="tab-more" class="tab-panel">
-        <!-- 1. Sort Column -->
-        <div class="form-group">
-          <label class="section-label" for="sort_column">1. Sort By</label>
-          <select id="sort_column" class="select-input">
-            <option value="revised_at" selected>Date Update (Default)</option>
-            <option value="created_at">Date Posted</option>
-            <option value="authors_to_sort_on">Creator</option>
-            <option value="title_to_sort_on">Title</option>
-            <option value="word_count">Word Count</option>
-            <option value="hits">Hits</option>
-            <option value="kudos_count">Kudos</option>
-            <option value="comments_count">Comments</option>
-            <option value="bookmarks_count">Bookmarks</option>
-          </select>
-        </div>
-
-        <div class="grid-2col">
-          <!-- 6. Crossover -->
-          <div class="form-group">
-            <label class="section-label" for="crossover">6. Crossover</label>
-            <select id="crossover" class="select-input">
-              <option value="">Include Crossovers (Default)</option>
-              <option value="T">Show Only Crossovers</option>
-              <option value="F">Exclude Crossovers</option>
-            </select>
-          </div>
-
-          <!-- 7. Complete -->
-          <div class="form-group">
-            <label class="section-label" for="complete">7. Completion</label>
-            <select id="complete" class="select-input">
-              <option value="">All Works (Default)</option>
-              <option value="T">Complete Works Only</option>
-              <option value="F">Works in Progress Only</option>
-            </select>
-          </div>
-        </div>
-
-        <!-- 8. Word Count -->
-        <div class="form-group">
-          <label class="section-label">8. Word Count Range</label>
-          <div class="grid-2col">
-            <input type="number" id="words_from" placeholder="From (8.1)" min="0">
-            <input type="number" id="words_to" placeholder="To (8.2)" min="0">
-          </div>
-        </div>
-
-        <!-- 9. Date Range -->
-        <div class="form-group">
-          <label class="section-label">9. Date Updated/Posted (YYYY-MM-DD)</label>
-          <div class="grid-2col">
-            <input type="date" id="date_from" placeholder="From (9.1)">
-            <input type="date" id="date_to" placeholder="To (9.2)">
-          </div>
-        </div>
-
-        <!-- 10. Advanced Query -->
-        <div class="form-group">
-          <div class="label-with-link">
-            <label class="section-label" for="query">10. Search Within Results (Advanced)</label>
-            <a href="https://archiveofourown.org/help/work-search-text-help.html" target="_blank" rel="noopener"
-              class="help-link">Search Help ?</a>
-          </div>
-          <input type="text" id="query"
-            placeholder="&quot;Character A&quot; OR &quot;Character B&quot; -&quot;Character Death&quot;">
-        </div>
-
-        <!-- 11. Language ID -->
-        <div class="form-group">
-          <label class="section-label" for="language_id">11. Language</label>
-          <select id="language_id" class="select-input">
-            <option value="">Any Language (Default)</option>
-            <option value="zh">简体中文</option>
-            <option value="en">English</option>
-            <option value="de">Deutsch</option>
-            <option value="fr">Français</option>
-            <option value="it">Italiano</option>
-            <option value="ja">日本語</option>
-            <option value="ru">Русский</option>
-            <option value="tr">Türkçe</option>
-            <option value="yue">中文-粤语</option>
-          </select>
-        </div>
-      </section>
-    </main>
-
-    <!-- Footer Action Buttons -->
-    <footer class="app-footer">
-      <!-- Preset selector row -->
-      <div class="preset-bar">
-        <span class="preset-label">Preset:</span>
-        <select id="preset-select" class="preset-select"></select>
-        <button type="button" id="btn-preset-rename" class="btn-icon" title="Rename preset">&#x270F;</button>
-        <button type="button" id="btn-preset-new"    class="btn-icon btn-green" title="New preset from current filters">&#xFF0B;</button>
-        <button type="button" id="btn-preset-delete" class="btn-icon btn-red"   title="Delete preset">&#x2715;</button>
-        <div class="preset-io-stack">
-          <button type="button" id="btn-preset-export" class="btn-icon-xs" title="Export all presets to JSON file">&#x2193;</button>
-          <button type="button" id="btn-preset-import" class="btn-icon-xs" title="Import presets from JSON file">&#x2191;</button>
-        </div>
-        <input type="file" id="preset-import-input" accept=".json" style="display:none">
-      </div>
-      <!-- Inline rename / create input (hidden until needed) -->
-      <div id="preset-rename-row" class="preset-rename-row hidden">
-        <input type="text" id="preset-name-input" placeholder="Preset name…" maxlength="40">
-        <button type="button" id="btn-preset-name-ok"     class="btn-sm">OK</button>
-        <button type="button" id="btn-preset-name-cancel" class="btn-sm">Cancel</button>
-      </div>
-      <!-- Main action -->
-      <button type="button" id="btn-search" class="btn btn-primary">
-        <span>Sort and Filter</span>
-      </button>
-      <div class="secondary-actions">
-        <button type="button" id="btn-save" class="btn btn-secondary">Save to Preset</button>
-        <button type="button" id="btn-reset" class="btn btn-outline">Reset</button>
-      </div>
-      <!-- Auto-redirect toggle -->
-      <div class="auto-redirect-row">
-        <div class="auto-redirect-info">
-          <span class="auto-redirect-title">Auto-redirect on page load</span>
-          <span class="auto-redirect-desc">Applies the selected preset when visiting a tag page</span>
-        </div>
-        <label class="toggle-switch" title="Toggle auto-redirect">
-          <input type="checkbox" id="auto-redirect-toggle">
-          <span class="toggle-slider"></span>
-        </label>
-      </div>
-    </footer>
-
-    <!-- Save Preset Modal -->
-    <div id="preset-save-modal" class="modal-overlay hidden">
-      <div class="modal-card">
-        <div class="modal-header">
-          <span class="modal-title">Save to Preset</span>
-          <button type="button" id="btn-save-modal-close" class="modal-close-btn" title="Close">&times;</button>
-        </div>
-        <div class="modal-body">
-          <div class="save-option-group">
-            <label class="radio-label">
-              <input type="radio" name="save_target_type" value="existing" id="radio-save-existing" checked>
-              <span>Overwrite existing preset</span>
-            </label>
-            <select id="save-preset-select" class="select-input modal-select"></select>
-          </div>
-          <div class="save-option-group">
-            <label class="radio-label">
-              <input type="radio" name="save_target_type" value="new" id="radio-save-new">
-              <span>Create new preset</span>
-            </label>
-            <input type="text" id="save-preset-name-input" class="text-input modal-input" placeholder="New preset name…" maxlength="40" disabled>
-          </div>
-        </div>
-        <div class="modal-footer">
-          <button type="button" id="btn-save-modal-confirm" class="btn btn-primary btn-sm">Save</button>
-          <button type="button" id="btn-save-modal-cancel" class="btn btn-outline btn-sm">Cancel</button>
+      <!-- Button Position -->
+      <div class="form-group">
+        <label class="section-label">Button Position</label>
+        <p class="settings-desc">Choose which corner of the screen the quick filter button appears in on AO3 pages.</p>
+        <div class="position-picker" id="position-picker">
+          <button type="button" class="pos-btn" data-pos="top-left" id="pos-top-left">
+            <div class="pos-dot"></div>
+            <span>Top Left</span>
+          </button>
+          <button type="button" class="pos-btn" data-pos="top-right" id="pos-top-right">
+            <div class="pos-dot"></div>
+            <span>Top Right</span>
+          </button>
+          <button type="button" class="pos-btn" data-pos="bottom-left" id="pos-bottom-left">
+            <div class="pos-dot"></div>
+            <span>Bottom Left</span>
+          </button>
+          <button type="button" class="pos-btn active" data-pos="bottom-right" id="pos-bottom-right">
+            <div class="pos-dot"></div>
+            <span>Bottom Right</span>
+          </button>
         </div>
       </div>
+
+      <!-- About / Links -->
+      <div class="form-group">
+        <label class="section-label">About</label>
+        <div class="about-info">
+          <div class="about-row">
+            <span class="about-label">Extension</span>
+            <span class="about-value">AO3 Work Search Custom Filter</span>
+          </div>
+          <div class="about-row">
+            <span class="about-label">Version</span>
+            <span class="about-value">1.1.0</span>
+          </div>
+        </div>
+        <div class="link-list">
+          <a href="welcome.html" target="_blank" class="help-link-btn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M11 18h2v-2h-2v2zm1-16C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm0-14c-2.21 0-4 1.79-4 4h2c0-1.1.9-2 2-2s2 .9 2 2c0 2-3 1.75-3 5h2c0-2.25 3-2.5 3-5 0-2.21-1.79-4-4-4z" />
+            </svg>
+            Go back to Welcome Page
+          </a>
+          <a href="https://archiveofourown.org/help/work-search-text-help.html" target="_blank" rel="noopener"
+            class="help-link-btn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H8c0-2.21 1.79-4 4-4s4 1.79 4 4c0 .88-.36 1.68-.93 2.25z" />
+            </svg>
+            AO3 Advanced Search Help
+          </a>
+          <a href="https://archiveofourown.org" target="_blank" rel="noopener" class="help-link-btn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zm6.93 6h-2.95c-.32-1.25-.78-2.45-1.38-3.56 1.84.63 3.37 1.9 4.33 3.56zM12 4.04c.83 1.2 1.48 2.53 1.91 3.96h-3.82c.43-1.43 1.08-2.76 1.91-3.96zM4.26 14C4.1 13.36 4 12.69 4 12s.1-1.36.26-2h3.38c-.08.66-.14 1.32-.14 2 0 .68.06 1.34.14 2H4.26zm.82 2h2.95c.32 1.25.78 2.45 1.38 3.56-1.84-.63-3.37-1.9-4.33-3.56zm2.95-8H5.08c.96-1.66 2.49-2.93 4.33-3.56C8.81 5.55 8.35 6.75 8.03 8zM12 19.96c-.83-1.2-1.48-2.53-1.91-3.96h3.82c-.43 1.43-1.08 2.76-1.91 3.96zM14.34 14H9.66c-.09-.66-.16-1.32-.16-2 0-.68.07-1.35.16-2h4.68c.09.65.16 1.32.16 2 0 .68-.07 1.34-.16 2zm.25 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95c-.96 1.66-2.49 2.93-4.33 3.56zM16.36 14c.08-.66.14-1.32.14-2 0-.68-.06-1.34-.14-2h3.38c.16.64.26 1.31.26 2s-.1 1.36-.26 2h-3.38z" />
+            </svg>
+            Visit Archive of Our Own
+          </a>
+        </div>
+      </div>
+
     </div>
   </div>
 
-  <script src="queryBuilder.js"></script>
-  <script src="popup.js"></script>
+  <script src="settings.js"></script>
 </body>
 
 </html>

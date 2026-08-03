@@ -6,7 +6,7 @@
 >这个项目其实连Google AI Pro的一个5小时限额都没用完（万恶的谷歌额度太少了）。
 
 ## 作用域
-https://archiveofourown.org/works?*
+https://archiveofourown.org/works \
 https://archiveofourown.org/tags/*/works
 
 ## 功能

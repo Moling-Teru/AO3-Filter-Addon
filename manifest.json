@@ -30,19 +30,73 @@
     "activeTab"
   ],
   "host_permissions": [
-    "https://archiveofourown.org/*"
+    "https://archiveofourown.org/*",
+    "https://*.archiveofourown.org/*",
+    "https://ao3-mirror.cc/*",
+    "https://*.ao3-mirror.cc/*",
+    "https://ao3-cn.com/*",
+    "https://*.ao3-cn.com/*",
+    "https://aoya.moe/*",
+    "https://*.aoya.moe/*",
+    "https://jdkg.org/*",
+    "https://*.jdkg.org/*",
+    "https://go3-cn.online/*",
+    "https://*.go3-cn.online/*",
+    "https://go3-cn.blog/*",
+    "https://*.go3-cn.blog/*",
+    "https://go3-cn.xyz/*",
+    "https://*.go3-cn.xyz/*",
+    "https://notfun.one/*",
+    "https://*.notfun.one/*",
+    "https://nlzq.one/*",
+    "https://*.nlzq.one/*"
   ],
   "background": {
-    "service_worker": "background.js",
-    "scripts": [
-      "background.js"
-    ]
+    "service_worker": "background.js"
   },
   "content_scripts": [
     {
       "matches": [
         "https://archiveofourown.org/tags/*/works*",
-        "https://archiveofourown.org/works?*"
+        "https://archiveofourown.org/works*",
+        "https://*.archiveofourown.org/tags/*/works*",
+        "https://*.archiveofourown.org/works*",
+        "https://ao3-mirror.cc/tags/*/works*",
+        "https://ao3-mirror.cc/works*",
+        "https://*.ao3-mirror.cc/tags/*/works*",
+        "https://*.ao3-mirror.cc/works*",
+        "https://ao3-cn.com/tags/*/works*",
+        "https://ao3-cn.com/works*",
+        "https://*.ao3-cn.com/tags/*/works*",
+        "https://*.ao3-cn.com/works*",
+        "https://aoya.moe/tags/*/works*",
+        "https://aoya.moe/works*",
+        "https://*.aoya.moe/tags/*/works*",
+        "https://*.aoya.moe/works*",
+        "https://jdkg.org/tags/*/works*",
+        "https://jdkg.org/works*",
+        "https://*.jdkg.org/tags/*/works*",
+        "https://*.jdkg.org/works*",
+        "https://go3-cn.online/tags/*/works*",
+        "https://go3-cn.online/works*",
+        "https://*.go3-cn.online/tags/*/works*",
+        "https://*.go3-cn.online/works*",
+        "https://go3-cn.blog/tags/*/works*",
+        "https://go3-cn.blog/works*",
+        "https://*.go3-cn.blog/tags/*/works*",
+        "https://*.go3-cn.blog/works*",
+        "https://go3-cn.xyz/tags/*/works*",
+        "https://go3-cn.xyz/works*",
+        "https://*.go3-cn.xyz/tags/*/works*",
+        "https://*.go3-cn.xyz/works*",
+        "https://notfun.one/tags/*/works*",
+        "https://notfun.one/works*",
+        "https://*.notfun.one/tags/*/works*",
+        "https://*.notfun.one/works*",
+        "https://nlzq.one/tags/*/works*",
+        "https://nlzq.one/works*",
+        "https://*.nlzq.one/tags/*/works*",
+        "https://*.nlzq.one/works*"
       ],
       "js": [
         "queryBuilder.js",

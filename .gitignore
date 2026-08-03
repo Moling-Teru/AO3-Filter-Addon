@@ -8,7 +8,9 @@
 !*.css
 !*.png
 !*.md
+!SupportedMirror.txt
 
 /package
 /development
 /test-packages
+/.*

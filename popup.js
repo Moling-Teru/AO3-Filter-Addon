@@ -36,6 +36,13 @@
     await initPresets();      // load + render + apply active preset
     loadAutoRedirectSetting(); // may auto-navigate — must run after presets are loaded
     bindEvents();
+    checkMirrorNotice();
+  }
+
+  function checkMirrorNotice() {
+    if (window.location.hostname.includes('nlzq.one')) {
+      showStatus('提示：当前站点 (nlzq.one) 缺少 CSRF Token，不支持 Additional Tag 筛选与自动联想。', 'error');
+    }
   }
 
   // Wait for content.js to signal readiness
@@ -617,8 +624,13 @@
 
   async function fetchTagAutocomplete(term, resultsDiv, stateKey, chipsId, inputElem) {
     hideStatus();
+    if (window.location.hostname.includes('nlzq.one')) {
+      showStatus('提示：当前站点 (nlzq.one) 缺少 CSRF Token，不支持 Additional Tag 自动搜索与联想。', 'error');
+      return;
+    }
     const tagId = $id('tag_id_input').value.trim() || 'all';
-    const url = `https://archiveofourown.org/autocomplete/tag?term=${encodeURIComponent(term)}`;
+    const origin = window.location.origin;
+    const url = `${origin}/autocomplete/tag?term=${encodeURIComponent(term)}`;
     try {
       // HTTP headers must be ISO-8859-1 safe — percent-encode the tag ID.
       const safeTagId = encodeURIComponent(tagId);
@@ -630,7 +642,7 @@
       const res = await fetch(url, {
         headers: {
           'Accept': 'application/json, text/javascript, */*; q=0.01',
-          'Referer': `https://archiveofourown.org/tags/${safeTagId}/works`,
+          'Referer': `${origin}/tags/${safeTagId}/works`,
           'X-CSRF-Token': csrfToken,
           'X-Requested-With': 'XMLHttpRequest',
         }
