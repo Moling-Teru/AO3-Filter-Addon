@@ -10,3 +10,5 @@
 !*.md
 
 /package
+/development
+/test-packages

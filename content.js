@@ -8,7 +8,7 @@
   const currentUrl = window.location.href;
 
   // Pattern 1: https://archiveofourown.org/tags/<TAG>/works
-  const pathMatch  = currentUrl.match(/\/tags\/(.+?)\/works/);
+  const pathMatch = currentUrl.match(/\/tags\/(.+?)\/works/);
 
   // Pattern 2: https://archiveofourown.org/works?...&tag_id=<TAG>&...
   const queryMatch = new URLSearchParams(window.location.search).get('tag_id');
@@ -101,6 +101,7 @@
     #ao3-panel.open { display: flex; }
 
     .app-container {
+      position: relative;
       display: flex;
       flex-direction: column;
       height: 100%;
@@ -108,6 +109,105 @@
       padding: 12px;
       gap: 10px;
       overflow: hidden;
+    }
+
+    /* Modal overlay & card */
+    .modal-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.75);
+      backdrop-filter: blur(2px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      padding: 16px;
+    }
+    .modal-overlay.hidden { display: none; }
+    .modal-card {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      width: 100%;
+      max-width: 380px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 14px;
+    }
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+    }
+    .modal-title {
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--text-primary);
+    }
+    .modal-close-btn {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 18px;
+      line-height: 1;
+      cursor: pointer;
+    }
+    .modal-close-btn:hover { color: #fff; }
+    .modal-body {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .save-option-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background: var(--bg-tertiary);
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+    }
+    .radio-label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-primary);
+      cursor: pointer;
+    }
+    .radio-label input[type="radio"] { cursor: pointer; accent-color: #990000; }
+    .modal-select, .modal-input {
+      width: 100%;
+      background: var(--bg-primary);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      padding: 5px 8px;
+      border-radius: var(--radius-sm);
+      font-size: 12px;
+      outline: none;
+    }
+    .modal-select:disabled, .modal-input:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+    .modal-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      padding-top: 6px;
+      border-top: 1px solid var(--border);
+    }
+    .btn-sm {
+      padding: 5px 12px;
+      font-size: 12px;
     }
 
     /* Header */
@@ -397,6 +497,25 @@
     .btn-icon:hover { color: #fff; border-color: var(--accent); background: var(--accent); }
     .btn-icon.btn-green:hover { background: var(--success); border-color: var(--success); color: #fff; }
     .btn-icon.btn-red:hover   { background: var(--danger);  border-color: var(--danger);  color: #fff; }
+    .preset-io-stack { display: flex; flex-direction: column; gap: 2px; flex-shrink: 0; }
+    .btn-icon-xs {
+      background: var(--bg-tertiary);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      width: 22px;
+      height: 12px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      font-size: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: all 0.15s;
+      padding: 0;
+      line-height: 1;
+    }
+    .btn-icon-xs:hover { color: #fff; border-color: var(--accent); background: var(--accent); }
     .preset-rename-row { display: flex; gap: 6px; align-items: center; }
     .preset-rename-row.hidden { display: none; }
     .preset-rename-row input {
@@ -430,8 +549,13 @@
     <div class="app-container">
       <header class="app-header">
         <div class="header-row">
-          <svg class="ao3-icon" viewBox="0 0 24 24" width="20" height="20">
-            <path fill="currentColor" d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+          <svg width="24" height="24" xmlns="http://www.w3.org/2000/svg">
+            <g>
+            <title>Layer 1</title>
+            <path stroke-width="0.5" id="svg_1"
+              d="m11.93538,8.66626c-1.76869,0 -3.20186,1.43316 -3.20186,3.20186c0,1.76787 1.43316,3.20186 3.20186,3.20186c0.40526,0 0.78918,-0.08368 1.14604,-0.2215l0.68582,1.05416l1.11487,-0.72602l-0.68172,-1.04678c0.57835,-0.57917 0.93685,-1.37902 0.93685,-2.26173c0,-1.76869 -1.43316,-3.20186 -3.20186,-3.20186zm-0.01231,-8.66626c-6.58501,0 -11.92308,5.33807 -11.92308,11.92308c0,6.58501 5.33807,11.92308 11.92308,11.92308c6.58501,0 11.92308,-5.33807 11.92308,-11.92308c0,-6.58501 -5.33807,-11.92308 -11.92308,-11.92308zm8.34632,15.86818c-0.19771,0.41346 -0.42084,0.81215 -0.67762,1.18952l-2.59069,-0.55702c-0.39459,0.43151 -0.84415,0.81544 -1.34046,1.1362l0.09762,2.62678c-0.41592,0.18868 -0.84333,0.34537 -1.28714,0.4676l-1.6038,-2.06238c-0.30517,0.04184 -0.61527,0.07055 -0.93193,0.07055c-0.29205,0 -0.57917,-0.02379 -0.8622,-0.06071l-1.5956,2.05089c-0.44381,-0.12387 -0.87368,-0.28056 -1.28796,-0.46678l0.09598,-2.58084c-0.52011,-0.3265 -0.99099,-0.72191 -1.40445,-1.17065l-2.52178,0.5398c-0.25677,-0.37408 -0.47827,-0.77442 -0.67762,-1.18788l1.71291,-1.89421c-0.1854,-0.57671 -0.29041,-1.19034 -0.31584,-1.82365l-2.27075,-1.201c0.04512,-0.46186 0.13536,-0.90814 0.24693,-1.34785l2.52998,-0.35029c0.2379,-0.57589 0.55374,-1.10912 0.93111,-1.59313l-0.96966,-2.37986c0.32732,-0.31912 0.6809,-0.61035 1.05252,-0.87778l2.18461,1.37164c0.53323,-0.27646 1.10666,-0.48647 1.71045,-0.61527l0.79411,-2.46189c0.22806,-0.01723 0.4553,-0.03446 0.68664,-0.03446c0.23134,0 0.4594,0.01805 0.68664,0.03446l0.80067,2.48404c0.59066,0.13372 1.14932,0.34127 1.67025,0.61527l2.21825,-1.39215c0.37326,0.26744 0.72766,0.55866 1.05416,0.87778l-0.99755,2.44959c0.35111,0.46268 0.65054,0.96884 0.87614,1.51356l2.61284,0.36178c0.11075,0.43889 0.20263,0.88681 0.24775,1.34785l-2.35197,1.24366c-0.02789,0.59558 -0.12305,1.17311 -0.29123,1.72275l1.76869,1.95409z"
+              stroke="#000" fill="#630000" />
+            </g>
           </svg>
           <span class="header-title">AO3 Work Search</span>
           <button id="ao3-close-btn" class="close-btn" title="Close panel">&#x2715;</button>
@@ -603,10 +727,10 @@
           </div>
           <div class="form-group">
             <div class="label-with-link">
-              <label class="section-label">10. Search Within Results</label>
+              <label class="section-label">10. Search Within Results (Advanced)</label>
               <a href="https://archiveofourown.org/help/work-search-text-help.html" target="_blank" rel="noopener" class="help-link">Search Help ?</a>
             </div>
-            <input type="text" id="query" placeholder="e.g. happy ending">
+            <input type="text" id="query" placeholder="&quot;Character A&quot; OR &quot;Character B&quot; -&quot;Character Death&quot;">
           </div>
           <div class="form-group">
             <label class="section-label">11. Language</label>
@@ -634,6 +758,11 @@
           <button type="button" id="btn-preset-rename" class="btn-icon" title="Rename preset">&#x270F;</button>
           <button type="button" id="btn-preset-new"    class="btn-icon btn-green" title="New preset from current filters">&#xFF0B;</button>
           <button type="button" id="btn-preset-delete" class="btn-icon btn-red"   title="Delete preset">&#x2715;</button>
+          <div class="preset-io-stack">
+            <button type="button" id="btn-preset-export" class="btn-icon-xs" title="Export all presets to JSON file">&#x2193;</button>
+            <button type="button" id="btn-preset-import" class="btn-icon-xs" title="Import presets from JSON file">&#x2191;</button>
+          </div>
+          <input type="file" id="preset-import-input" accept=".json" style="display:none">
         </div>
         <!-- Inline rename / create input (hidden until needed) -->
         <div id="preset-rename-row" class="preset-rename-row hidden">
@@ -659,6 +788,36 @@
           </label>
         </div>
       </footer>
+
+      <!-- Save Preset Modal -->
+      <div id="preset-save-modal" class="modal-overlay hidden">
+        <div class="modal-card">
+          <div class="modal-header">
+            <span class="modal-title">Save to Preset</span>
+            <button type="button" id="btn-save-modal-close" class="modal-close-btn" title="Close">&times;</button>
+          </div>
+          <div class="modal-body">
+            <div class="save-option-group">
+              <label class="radio-label">
+                <input type="radio" name="save_target_type" value="existing" id="radio-save-existing" checked>
+                <span>Overwrite existing preset</span>
+              </label>
+              <select id="save-preset-select" class="select-input modal-select"></select>
+            </div>
+            <div class="save-option-group">
+              <label class="radio-label">
+                <input type="radio" name="save_target_type" value="new" id="radio-save-new">
+                <span>Create new preset</span>
+              </label>
+              <input type="text" id="save-preset-name-input" class="text-input modal-input" placeholder="New preset name…" maxlength="40" disabled>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" id="btn-save-modal-confirm" class="btn btn-primary btn-sm">Save</button>
+            <button type="button" id="btn-save-modal-cancel" class="btn btn-outline btn-sm">Cancel</button>
+          </div>
+        </div>
+      </div>
     </div>
   `;
   shadow.appendChild(panel);
@@ -668,10 +827,10 @@
   shadow.getElementById('ao3-close-btn').addEventListener('click', () => panel.classList.remove('open'));
 
   // ── Expose to popup.js ─────────────────────────────────────────────────────
-  window.__ao3ShadowRoot  = shadow;
+  window.__ao3ShadowRoot = shadow;
   window.__ao3DetectedTag = rawTagId; // raw encoded tag from URL (path or query)
-  window.__ao3IsTagPath   = !!pathMatch; // true only for /tags/TAG/works — used to prevent auto-redirect loops
-  window.__ao3PanelReady  = true;
+  window.__ao3IsTagPath = !!pathMatch; // true only for /tags/TAG/works — used to prevent auto-redirect loops
+  window.__ao3PanelReady = true;
   document.dispatchEvent(new CustomEvent('ao3-panel-ready', {
     detail: { tagId: rawTagId }
   }));
